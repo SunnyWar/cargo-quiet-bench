@@ -1,0 +1,9 @@
+[package]
+name = "cargo-quiet-bench"
+version = "0.1.0"
+edition = "2024"
+description = "Stream cargo bench output with less noise and an aggregate summary"
+license = "MIT"
+repository = "https://github.com/SunnyWar/cargo-quiet-bench"
+
+[dependencies]
