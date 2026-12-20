@@ -7,6 +7,29 @@ fn main() {
         std::fs::write(path, args.join("\n")).unwrap();
     }
     let mode = std::env::var("FAKE_CARGO_MODE").unwrap();
+    if mode == "custom" {
+        println!("Benchmarking sort: Analyzing");
+        println!("sort time: [10 ns 12 ns 14 ns]");
+        println!("change: [+10% +20% +30%] (p = 0.00 < 0.05)");
+        println!("Performance has regressed.");
+        println!("Found 1 outliers among 100 measurements (1.00%)");
+        println!("Benchmarking faster: Analyzing");
+        println!("faster time: [6 ns 8 ns 10 ns]");
+        println!("change: [-30% -20% -10%]");
+        println!("Performance has improved.");
+        println!("timer fastest │ slowest │ median │ mean │ samples │ iters");
+        println!("├─ divan_sort  10 ns │ 30 ns │ 20 ns │ 21 ns │ 100 │ 1");
+        println!("iai_sort");
+        println!("  Instructions: 1234 (No change)");
+        println!("custom unparsed block");
+        return;
+    }
+    if mode == "samples" {
+        for sample in [10, 10, 10, 10, 100] {
+            println!("test sampled ... bench: {sample} ns/iter");
+        }
+        return;
+    }
     // Exceed pipe capacity before stdout, exposing serial-reader deadlocks.
     for index in 0..2000 {
         eprintln!("   Compiling dependency{index} v0.1.0");
@@ -24,6 +47,9 @@ fn main() {
         std::process::exit(37);
     }
     println!("test result: ok. 1 passed; 0 failed; 1 ignored; 2 measured; 3 filtered out; finished in 0.00s");
+    if mode == "after-result" {
+        std::process::exit(37);
+    }
     if mode == "failure" {
         println!("running 2 tests");
         println!("test before_failure ... ok");
